@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spin Wheel - Lucky Draw</title>
+    <meta name="description" content="Interactive spinning wheel for lucky draws and random selection">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <h1 class="logo">🎡 Spin Wheel</h1>
+        <button id="adminBtn" class="btn btn-admin">
+            <span class="icon">🔐</span>
+            <span>Admin</span>
+        </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Wheel Section -->
+        <section class="wheel-section">
+            <div class="wheel-container">
+                <div class="wheel-pointer"></div>
+                <canvas id="wheelCanvas" width="400" height="400"></canvas>
+                <div class="wheel-center">
+                    <button id="spinBtn" class="btn btn-spin">SPIN</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Panel (visible only in admin mode) -->
+        <aside id="adminPanel" class="admin-panel hidden">
+            <div class="panel-header">
+                <h2>⚙️ Admin Panel</h2>
+                <button id="logoutBtn" class="btn btn-logout">Logout</button>
+            </div>
+
+            <!-- Entry Management -->
+            <div class="panel-section">
+                <h3>📋 Wheel Entries</h3>
+                <div class="entry-form">
+                    <input type="text" id="newEntryInput" class="input" placeholder="Enter name...">
+                    <button id="addEntryBtn" class="btn btn-add">+ Add</button>
+                </div>
+                <ul id="entryList" class="entry-list"></ul>
+            </div>
+
+            <!-- Predetermined Sequence -->
+            <div class="panel-section">
+                <h3>🎯 Predetermined Sequence</h3>
+                <p class="hint">Set the next spin results (in order). Leave empty for random.</p>
+                <div class="sequence-form">
+                    <input type="text" id="sequenceInput" class="input" placeholder="Enter name...">
+                    <button id="addSequenceBtn" class="btn btn-add">+ Add</button>
+                </div>
+                <ul id="sequenceList" class="sequence-list"></ul>
+                <button id="clearSequenceBtn" class="btn btn-clear">Clear All</button>
+            </div>
+        </aside>
+    </main>
+
+    <!-- Admin Login Modal -->
+    <div id="loginModal" class="modal hidden">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <h2>🔐 Admin Login</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="adminId">Admin ID</label>
+                    <input type="text" id="adminId" class="input" placeholder="Enter admin ID" required>
+                </div>
+                <div class="form-group">
+                    <label for="adminPassword">Password</label>
+                    <input type="password" id="adminPassword" class="input" placeholder="Enter password" required>
+                </div>
+                <div id="loginError" class="error-message hidden">Invalid credentials</div>
+                <div class="modal-actions">
+                    <button type="button" id="cancelLoginBtn" class="btn btn-cancel">Cancel</button>
+                    <button type="submit" class="btn btn-login">Login</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Winner Modal -->
+    <div id="winnerModal" class="modal hidden">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content winner-modal-content">
+            <div class="winner-icon">🎉</div>
+            <h2>Congratulations!</h2>
+            <div id="winnerName" class="winner-name"></div>
+            <button id="nextWinnerBtn" class="btn btn-next">Next</button>
+        </div>
+    </div>
+
+    <!-- Edit Entry Modal -->
+    <div id="editModal" class="modal hidden">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <h2>✏️ Edit Entry</h2>
+            <form id="editForm">
+                <div class="form-group">
+                    <label for="editEntryInput">Name</label>
+                    <input type="text" id="editEntryInput" class="input" placeholder="Enter name" required>
+                </div>
+                <input type="hidden" id="editEntryId">
+                <div class="modal-actions">
+                    <button type="button" id="cancelEditBtn" class="btn btn-cancel">Cancel</button>
+                    <button type="submit" class="btn btn-save">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
